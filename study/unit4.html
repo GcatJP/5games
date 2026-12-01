@@ -7,115 +7,11 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <title>Unit 4. My Diary | Adventure Island 5</title>
+    <link rel="stylesheet" href="battle-sky.css" />
 
     <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      :root {
-        --font-chalk:
-          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
-        --font-jp:
-          "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-        --green-bg: #d81b60;
-        --green-panel: #fffdf8;
-        --yellow-btn: #d4631e;
-        --yellow-btn-active: #c45a1a;
-        --heading: #0e6e6e;
-        --sun: #ffd23f;
-        --ocean: #c4e058;
-        --ocean-light: #e8a020;
-        --sand: #f6e3b4;
-        --correct: #4caf7d;
-        --wrong: #e0483c;
-        --title-fill: #fae207;
-        --title-stroke: #f4930b;
-        --chip-bg: #8b0b4c;
-        --chip-border: #e8a020;
-        --chip-text: #f6c948;
-      }
-
-      html,
-      body {
-        width: 100%;
-        min-height: 100%;
-        overflow-x: hidden;
-      }
-
-      body {
-        font-family: var(--font-jp);
-        background: var(--green-bg);
-        background: radial-gradient(ellipse at center top, #d81b60, #880e4f);
-        min-height: 100vh;
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 14px 60px;
-      }
-
-      h1.page-title {
-        font-family: var(--font-chalk);
-        color: var(--title-fill);
-        -webkit-text-stroke: 1.5px var(--title-stroke);
-        text-align: center;
-        font-size: clamp(1.4rem, 6vw, 2.4rem);
-        letter-spacing: 0.02em;
-        margin-bottom: 18px;
-      }
-
-      .back-btn {
-        position: fixed;
-        top: 16px;
-        left: 16px;
-        font-family: var(--font-chalk);
-        font-weight: 700;
-        font-size: 0.95rem;
-        color: var(--chip-text);
-        background: var(--chip-bg);
-        border: 3px solid var(--chip-border);
-        border-radius: 999px;
-        padding: 8px 16px;
-        text-decoration: none;
-        z-index: 10;
-        box-shadow: 0 3px 0 var(--chip-border);
-        transition:
-          transform 0.08s ease,
-          background 0.15s ease;
-      }
-
-      .back-btn:active {
-        transform: scale(0.96);
-        background: var(--chip-border);
-      }
-
-      @media (max-width: 480px) {
-        .back-btn {
-          top: 10px;
-          left: 10px;
-          padding: 6px 12px;
-          font-size: 0.85rem;
-        }
-      }
-
-      #app {
-        width: 100%;
-        max-width: 640px;
-        background: var(--green-panel);
-        border-radius: 22px;
-        border: 4px solid var(--ocean);
-        box-shadow:
-          0 8px 0 var(--heading),
-          0 14px 24px rgba(0, 0, 0, 0.25);
-        padding: 22px 18px 26px;
-      }
-
+      /* Unit 4 is a writing tool, not a battle, so it only adds the few
+         things battle-sky.css does not already have. */
       .badge {
         display: inline-block;
         background: var(--heading);
@@ -127,80 +23,23 @@
         margin-bottom: 10px;
       }
 
-      h2.section-title {
-        font-family: var(--font-chalk);
-        color: var(--heading);
-        font-size: clamp(1.2rem, 5vw, 1.7rem);
-        margin-bottom: 14px;
-        border-bottom: 3px dashed var(--sun);
-        padding-bottom: 8px;
-      }
-
-      p.jp {
-        font-size: clamp(1rem, 4vw, 1.15rem);
-        line-height: 1.9;
-        color: #333;
-        margin-bottom: 14px;
-      }
-
       .note-box {
-        background: #eaf4ff;
-        border: 3px dashed var(--ocean-light);
+        background: var(--lavender);
+        border: 3px dashed var(--ocean);
         border-radius: 14px;
         padding: 12px 16px;
         margin-bottom: 18px;
       }
-
       .note-box .jp {
         margin-bottom: 0;
         font-size: 0.98rem;
       }
 
-      .btn {
-        font-family: var(--font-chalk);
-        font-weight: 700;
-        color: var(--green-panel);
-        background: var(--yellow-btn);
-        border: 3px solid #333;
-        border-radius: 12px;
-        cursor: pointer;
-        padding: 12px 18px;
-        font-size: clamp(1rem, 4.5vw, 1.2rem);
-        width: 100%;
-        display: block;
-        text-align: center;
-        transition:
-          transform 0.08s ease,
-          background 0.15s ease;
-      }
-
-      .btn:active {
-        transform: scale(0.97);
-        background: var(--yellow-btn-active);
-      }
-
-      .btn:disabled {
-        opacity: 0.6;
-        cursor: default;
-      }
-
-      .btn-primary {
-        max-width: 260px;
-        margin: 8px auto 0;
-      }
-
       .btn-secondary {
         background: var(--heading);
       }
-
       .btn-secondary:active {
         background: #0a5555;
-      }
-
-      .btn-row {
-        display: flex;
-        justify-content: center;
-        margin-top: 18px;
       }
 
       .action-grid {
@@ -210,15 +49,10 @@
         margin: 16px 0 6px;
       }
 
-      @media (max-width: 420px) {
-        .action-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
       .top-link {
         display: inline-block;
         font-family: var(--font-chalk);
+        font-weight: 700;
         color: var(--heading);
         background: none;
         border: none;
@@ -241,7 +75,6 @@
         resize: vertical;
         background: #fff;
       }
-
       .diary-textarea:focus {
         outline: 3px solid var(--sun);
       }
@@ -261,13 +94,12 @@
       }
 
       mark.err-spell {
-        background: rgba(224, 72, 60, 0.15);
+        background: rgba(230, 72, 58, 0.15);
         text-decoration: underline wavy var(--wrong);
         text-decoration-thickness: 2px;
         cursor: help;
         border-radius: 3px;
       }
-
       mark.err-grammar {
         background: rgba(232, 160, 32, 0.18);
         text-decoration: underline wavy var(--ocean-light);
@@ -282,7 +114,6 @@
         border-top: 3px dashed var(--sun);
         padding-top: 12px;
       }
-
       .issue-list li {
         font-size: 0.92rem;
         line-height: 1.6;
@@ -293,7 +124,6 @@
         padding: 8px 10px;
         margin-bottom: 8px;
       }
-
       .issue-list li .tag {
         font-family: var(--font-chalk);
         font-weight: 700;
@@ -343,6 +173,7 @@
     <h1 class="page-title">Unit 4：My Diary</h1>
     <a class="back-btn" href="index.html">← Back</a>
     <div id="app"></div>
+
     <script src="review.js"></script>
     <div id="printArea"></div>
 
@@ -388,9 +219,9 @@
       async function copyDiary() {
         try {
           await navigator.clipboard.writeText(diaryText);
-          showStatus("コピーしました！");
+          showStatus("Copied!");
         } catch (e) {
-          showStatus("コピーできませんでした。");
+          showStatus("Sorry, I couldn't copy it.");
         }
       }
 
@@ -441,11 +272,11 @@
 
       function buildIssueListHTML(matches) {
         if (matches.length === 0) {
-          return `<p class="jp" style="margin-top:16px;">まちがいはありませんでした！よくできました！</p>`;
+          return `<p class="jp" style="margin-top:16px;">No mistakes found! Well done!</p>`;
         }
         const items = matches
           .map((m) => {
-            const tag = isSpelling(m) ? "スペル" : "文法";
+            const tag = isSpelling(m) ? "Spelling" : "Grammar";
             const suggestion =
               m.replacements && m.replacements[0]
                 ? m.replacements[0].value
@@ -458,7 +289,7 @@
           })
           .join("");
         return `
-          <p class="jp" style="margin-top:16px;">${matches.length}個のまちがいが見つかりました。</p>
+          <p class="jp" style="margin-top:16px;">I found ${matches.length} ${matches.length === 1 ? "mistake" : "mistakes"}.</p>
           <ul class="issue-list">${items}</ul>
         `;
       }
@@ -467,28 +298,29 @@
       function renderAdvice() {
         app.innerHTML = `
           <span class="badge">Unit 4：My Diary</span>
-          <h2 class="section-title">日記を書く練習をしましょう</h2>
+          <h2 class="section-title">Let's Write a Diary</h2>
           <p class="jp">
-            英語で日記を書く練習をしましょう。
-            今日の日付や天気、気持ちを書きます。
+            Let's practice writing a diary in English.
+            Write today's date, the weather and how you feel.
           </p>
           <p class="jp">
-            だれと会ったか、何をしたかも書きましょう。
-            明日したいことも書いてみましょう。
+            Write who you met and what you did.
+            Try writing what you want to do tomorrow, too.
           </p>
           <p class="jp">
-            自由に、思ったことを英語で書いてください。
+            Write freely. Say what you think, in English.
           </p>
           <div class="note-box">
             <p class="jp">
-              書き終えて、下の「チェックする」ボタンを押すと、
-              スペルや文法のまちがいを教えてくれます。
+              When you finish, press the “Check” button.
+              It will show you your spelling and grammar mistakes.
             </p>
           </div>
           <div class="btn-row">
-            <button class="btn btn-primary" id="nextBtn">つぎへ</button>
+            <button class="btn btn-primary" id="nextBtn">Next</button>
           </div>
         `;
+
         document.getElementById("nextBtn").onclick = () => {
           screen = "practice";
           reviewMode = false;
@@ -499,15 +331,15 @@
       /* ---------------- render: practice screen (editing) ---------------- */
       function renderEdit() {
         app.innerHTML = `
-          <button class="top-link" id="backLink">← せつめいにもどる</button>
+          <button class="top-link" id="backLink">← Back to the instructions</button>
           <span class="badge">Unit 4：My Diary</span>
           <h2 class="section-title">My Diary</h2>
           <textarea class="diary-textarea" id="diaryInput" placeholder="Write your diary in English here...">${escapeHtml(diaryText)}</textarea>
           <div class="action-grid">
-            <button class="btn" id="checkBtn">チェックする</button>
-            <button class="btn btn-secondary" id="copyBtn">コピーする</button>
-            <button class="btn btn-secondary" id="downloadBtn">ダウンロード</button>
-            <button class="btn btn-secondary" id="printBtn">いんさつする</button>
+            <button class="btn" id="checkBtn">Check</button>
+            <button class="btn btn-secondary" id="copyBtn">Copy</button>
+            <button class="btn btn-secondary" id="downloadBtn">Download</button>
+            <button class="btn btn-secondary" id="printBtn">Print</button>
           </div>
           <p class="status-msg" id="statusMsg"></p>
         `;
@@ -522,31 +354,27 @@
           screen = "advice";
           render();
         };
-
         document.getElementById("copyBtn").onclick = () => {
           diaryText = textarea.value;
           copyDiary();
         };
-
         document.getElementById("downloadBtn").onclick = () => {
           diaryText = textarea.value;
           downloadDiary();
         };
-
         document.getElementById("printBtn").onclick = () => {
           diaryText = textarea.value;
           printDiary();
         };
-
         document.getElementById("checkBtn").onclick = async () => {
           diaryText = textarea.value;
           if (!diaryText.trim()) {
-            showStatus("何か書いてから、チェックしてください。");
+            showStatus("Write something first, then press Check.");
             return;
           }
           const btn = document.getElementById("checkBtn");
           btn.disabled = true;
-          showStatus("チェックしています…");
+          showStatus("Checking...");
           try {
             const matches = await checkGrammar(diaryText);
             lastMatches = matches;
@@ -554,9 +382,7 @@
             render();
           } catch (e) {
             btn.disabled = false;
-            showStatus(
-              "チェックできませんでした。もう一度、ためしてください。",
-            );
+            showStatus("I couldn't check it. Please try again.");
           }
         };
       }
@@ -567,16 +393,16 @@
         const issuesHtml = buildIssueListHTML(lastMatches);
 
         app.innerHTML = `
-          <button class="top-link" id="backLink">← せつめいにもどる</button>
+          <button class="top-link" id="backLink">← Back to the instructions</button>
           <span class="badge">Unit 4：My Diary</span>
-          <h2 class="section-title">チェックの結果</h2>
+          <h2 class="section-title">Check Results</h2>
           <div class="review-box">${highlighted || "&nbsp;"}</div>
           ${issuesHtml}
           <div class="action-grid" style="margin-top:18px;">
-            <button class="btn" id="editAgainBtn">書き直す</button>
-            <button class="btn btn-secondary" id="copyBtn">コピーする</button>
-            <button class="btn btn-secondary" id="downloadBtn">ダウンロード</button>
-            <button class="btn btn-secondary" id="printBtn">いんさつする</button>
+            <button class="btn" id="editAgainBtn">Write again</button>
+            <button class="btn btn-secondary" id="copyBtn">Copy</button>
+            <button class="btn btn-secondary" id="downloadBtn">Download</button>
+            <button class="btn btn-secondary" id="printBtn">Print</button>
           </div>
           <p class="status-msg" id="statusMsg"></p>
         `;
@@ -586,12 +412,10 @@
           reviewMode = false;
           render();
         };
-
         document.getElementById("editAgainBtn").onclick = () => {
           reviewMode = false;
           render();
         };
-
         document.getElementById("copyBtn").onclick = copyDiary;
         document.getElementById("downloadBtn").onclick = downloadDiary;
         document.getElementById("printBtn").onclick = printDiary;
