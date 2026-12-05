@@ -26,13 +26,12 @@
         { en: "umbrella", jp: "かさ", article: "an", plural: "umbrellas" },
         { en: "insect", jp: "こんちゅう", article: "an", plural: "insects" },
         { en: "elephant", jp: "ぞう", article: "an", plural: "elephants" },
-        { en: "artist", jp: "げいじゅつか", article: "an", plural: "artists" },
-        { en: "ant", jp: "あり", article: "an", plural: "ants" },
+
         { en: "book", jp: "ほん", article: "a", plural: "books" },
-        { en: "car", jp: "くるま", article: "a", plural: "cars" },
+
         { en: "pencil", jp: "えんぴつ", article: "a", plural: "pencils" },
         { en: "window", jp: "まど", article: "a", plural: "windows" },
-        { en: "park", jp: "こうえん", article: "a", plural: "parks" },
+
         { en: "box", jp: "はこ", article: "a", plural: "boxes" },
         { en: "dish", jp: "さら", article: "a", plural: "dishes" },
         { en: "watch", jp: "とけい", article: "a", plural: "watches" },
@@ -40,7 +39,7 @@
 
       /* a / an / the practice sentences */
       const THE_SENTENCES = [
-        { text: "Please open ___ window.", blank: "a" },
+        { text: "Please open ___ window. (one of many)", blank: "a" },
         { text: "I can see ___ moon tonight.", blank: "the" },
         { text: "She is ___ artist.", blank: "an" },
         { text: "Do you have ___ pen?", blank: "a" },
@@ -62,7 +61,7 @@
             <div class="icon-box"><span class="text-tile">${item.article}~</span></div>
             <div class="label">
               <div class="en-word">${item.en}</div>
-              <div class="jp-word">${item.jp}</div>
+      
             </div>
           </div>`,
       ).join("");

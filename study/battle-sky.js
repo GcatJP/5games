@@ -427,7 +427,7 @@ const Battle = (() => {
         <div class="btn-row" style="animation-delay:${btnDelay}s">
           <button class="btn btn-primary btn-big" id="acceptBtn">
             Challenge Accepted!
-            <small>ちょうせん する！</small>
+            
           </button>
         </div>
       </div>
@@ -536,8 +536,8 @@ const Battle = (() => {
       battleBtn.disabled = !ready;
       battleBtn.classList.toggle("btn-big", ready);
       battleBtn.innerHTML = ready
-        ? `⚔️ Battle Start!<small>たたかいへ！</small>`
-        : `Battle<small>ぜんぶ タップしてね</small>`;
+        ? `⚔️ Battle Start!`
+        : `Tap all the cards`;
     }
     updateGems();
 
