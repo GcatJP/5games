@@ -688,7 +688,17 @@ const Battle = (() => {
     if (p.distractors) return p.distractors(item, ctx).filter((x) => idOf(x) !== idOf(item)).slice(0, n);
     return sample(p.items.filter((x) => idOf(x) !== idOf(item)), n);
   }
-
+/* deals each item once from a shuffled pile; reshuffles only when the pile is empty */
+function nextFromBag(p) {
+  if (!state.bags) state.bags = new Map();
+  let bag = state.bags.get(p);
+  if (!bag || !bag.length) {
+    bag = shuffle(p.items);
+    if (bag.length > 1 && idOf(bag[bag.length - 1]) === state.lastId) bag.unshift(bag.pop());
+    state.bags.set(p, bag);
+  }
+  return bag.pop();
+}
   function makeQuestion() {
     const name = pick(cfg.rounds[state.round]);
 
@@ -707,9 +717,8 @@ const Battle = (() => {
     const p = pick(pool);
     const ctx = p.makeCtx ? p.makeCtx() : {};
 
-    const cand = p.items.filter((x) => idOf(x) !== state.lastId);
-    const item = pick(cand.length ? cand : p.items);
-    state.lastId = idOf(item);
+    const item = nextFromBag(p);
+state.lastId = idOf(item);
 
     const count = Math.min(p.optionCount || cfg.optionCount, p.items.length);
     const options = shuffle([item, ...pickOthers(p, item, ctx, count - 1)]);
@@ -1248,16 +1257,19 @@ const Battle = (() => {
     pick,
     esc,
     renderItem,
-    picker: (list, key = (x) => x) => {
-      let last = null;
-      return () => {
-        let it;
-        do it = pick(list);
-        while (list.length > 1 && key(it) === last);
-        last = key(it);
-        return it;
-      };
-    },
+picker: (list, key = (x) => x) => {
+  let bag = [];
+  let last = null;
+  return () => {
+    if (!bag.length) {
+      bag = shuffle(list);
+      if (bag.length > 1 && key(bag[bag.length - 1]) === last) bag.unshift(bag.pop());
+    }
+    const it = bag.pop();
+    last = key(it);
+    return it;
+  };
+},
     img: (key) => `<img src="${cfg.imgPath}${key}.png" alt="${esc(key)}" onerror="this.style.visibility='hidden'" />`,
   };
 
