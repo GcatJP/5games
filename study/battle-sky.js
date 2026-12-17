@@ -24,7 +24,7 @@ const Battle = (() => {
     },
     heroA: "k1",
     heroB: "s1",
-        title: "Adventure Island 5 ☁️",
+        title: "Adventure Island 6 ☁️",
     leaves: ["🧚", "✨", "🐉", "☁️"],
     arenaDeco: ["🧚", "🐉"], // [flying fairy, flying dragon]; optional 3rd = second fairy
     victoryHtml: "ケビンと サミは 空の 島に たどりつけたよ。<br>ありがとう！ あなたは ゆうしゃ です！",
